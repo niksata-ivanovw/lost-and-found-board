@@ -6,7 +6,7 @@ from accounts.models import AppUser, Profile
 
 # Register your models here.
 @admin.register(AppUser)
-class AppUserAdmin(admin.ModelAdmin):
+class AppUserAdmin(UserAdmin):
     ordering = ('email',)
     list_display = ('email', 'username', 'is_staff', 'is_active')
     search_fields = ('email', 'username')

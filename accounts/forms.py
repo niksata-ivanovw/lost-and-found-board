@@ -1,5 +1,5 @@
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
-from django.forms import forms
+from django import forms
 from config.form_mixins import BootstrapFormMixin
 
 from accounts.models import AppUser
@@ -17,9 +17,9 @@ class RegisterForm(BootstrapFormMixin, UserCreationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['email'].widget.attrs['placeholders'] = 'you@example.com'
-        self.fields['username'].widget.attrs['placeholders'] = 'Your display name'
-        self.fields['password1'].widget.attrs['placeholders'] = 'Password'
-        self.fields['password2'].widget.attrs['placeholders'] = 'Repeat the password'
+        self.fields['username'].widget.attrs['placeholder'] = 'Your display name'
+        self.fields['password1'].widget.attrs['placeholder'] = 'Password'
+        self.fields['password2'].widget.attrs['placeholder'] = 'Repeat the password'
         self.fields['password2'].label = 'Confirm your password'
         self.apply_bootstrap()
 
@@ -40,4 +40,4 @@ class LoginForm(BootstrapFormMixin, AuthenticationForm):
         self.fields['username'].label = 'Email'
         self.fields['username'].widget.attrs['placeholder'] = 'you@example.com'
         self.fields['password'].widget.attrs['placeholder'] = 'Password'
-        self.sapply_bootstrap()
+        self.apply_bootstrap()

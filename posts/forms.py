@@ -34,7 +34,7 @@ class PostCreateForm(BootstrapFormMixin, forms.ModelForm):
             'description': {'required': 'Please describe the item.'},
             'event_date': {'required': 'Please enter the date.', 'invalid': 'Please enter a valid date.'},
             'category': {'required': 'Please choose a category.'},
-            'area': {'required': 'Please choose a area.'}
+            'area': {'required': 'Please choose an area.'}
         }
         widgets = {
             'title': forms.TextInput(attrs={'placeholder': 'For example: Black leather wallet.'}),
@@ -59,9 +59,9 @@ class PostEditForm(PostCreateForm):
 
 class PostSearchForm(BootstrapFormMixin, forms.Form):
     SORT_CHOICES = [
-        ('Newest', 'Newest first'),
-        ('Oldest', 'Oldest first'),
-        ('Title', 'Title A-Z')
+        ('newest', 'Newest first'),
+        ('oldest', 'Oldest first'),
+        ('title', 'Title A-Z')
     ]
     SORT_FIELDS = {
         'newest': '-created_at',
@@ -78,7 +78,7 @@ class PostSearchForm(BootstrapFormMixin, forms.Form):
     kind = forms.ChoiceField(
         required=False,
         label='Type',
-        choices=[('', 'Lost and found')] + Post.kind.choices
+        choices=[('', 'Lost and found')] + Post.Kind.choices
     )
     category = forms.ModelChoiceField(
         required=False,

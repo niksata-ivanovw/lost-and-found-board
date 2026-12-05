@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load post_tags %}
+{% block title %}{{ post.title }} | Lost &amp; Found{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        {% if post.photo %}
+        <img src="{{ post.photo.url }}" class="img-fluid rounded" alt="{{ post.title }}">
+        {% else %}
+        <div class="bg-light text-muted rounded d-flex align-items-center justify-content-center" style="height: 300px;">No photo</div>
+        {% endif %}
+    </div>
+    <div class="col-lg-6">
+        <div class="mb-2">
+            <span class="badge {{ post.kind|kind_badge }}">{{ post.get_kind_display }}</span>
+            <span class="badge {{ post.status|status_badge }}">{{ post.get_status_display }}</span>
+        </div>
+        <h1 class="h2">{{ post.title }}</h1>
+        <p class="text-muted">Posted {{ post.created_at|days_ago }} by
+        <strong>{{ post.owner.username }}</strong>{%  if post.owner.profile.city %} from {{ post.owner.profile.city }}{% endif %}</p>
+
+        <dl class="row">
+            <dt class="col-sm-4">Category</dt><dd class="col-sm-8">{{ post.category.name }}</dd>
+            <dt class="col-sm-4">Area</dt><dd class="col-sm-8">{{ post.area }}</dd>
+            <dt class="col-sm-4">Date</dt><dd class="col-sm-8">{{ post.event_date|date:"d F Y" }}</dd>
+            {% if post.reward %}
+            <dt class="col-sm-4">Reward</dt><dd class="col-sm-8">{{ post.reward }} EUR</dd>
+            {% endif %}
+        </dl>
+
+        <p>{{ post.description|linebreaks }}</p>
+
+        {% if post.tags.all %}
+        <p>{% for tag in post.tags.all %}<span class="badge text-bg-light border">{{ tag.name }}</span> {% endfor %}</p>
+        {% endif %}
+
+        {% if user == post.owner %}
+        <div class="d-flex gap-2">
+            <a class="btn btn-primary" href="{% url 'post-edit' post.pk %}">Edit</a>
+            <a class="btn btn-outline-danger" href="{% url 'post-delete' post.pk %}">Delete</a>
+        </div>
+    {% endif %}
+        <a class="btn btn-link px-0 mt-3" href="{% url 'post-list' %}">&larr; Back to all posts</a>
+    </div>
+</div>
+{% endblock %}

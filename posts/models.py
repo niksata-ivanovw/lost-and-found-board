@@ -84,7 +84,8 @@ class Post(TimeStampedModel):
     )
     status = models.CharField(
         max_length=10,
-        choices=Status.choices
+        choices=Status.choices,
+        default=Status.OPEN,
     )
     reward = models.DecimalField(
         max_digits=8,

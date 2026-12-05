@@ -1,0 +1,17 @@
+{% load post_tags %}
+<div class="card h-100 shadow-sm">
+    {% if post.photo %}
+    <img src="{{ post.photo.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 180px; object-fit: cover;">
+    {% else %}
+    <div class="bg-light text-muted d-flex align-items-center justify-content-center" style="height: 180px;">No photo</div>
+    {% endif %}
+<div class="card-body">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+        <span class="badge {{ post.kind|kind_badge }}">{{ post.get_kind_display }}</span>
+        <small class="text-muted">{{ post.created_at|days_ago }}</small>
+    </div>
+    <h5 class="card-title"><a class="stretched-link text-decoration-none" href="{{ post.get_absolute_url }}">{{ post.title }}</a></h5>
+    <p class="card-text text-muted small mb-2">{{ post.category.name }} &middot; {{ post.area }}</p>
+    <p class="card-text">{{ post.description|truncatechars:90 }}</p>
+</div>
+</div>

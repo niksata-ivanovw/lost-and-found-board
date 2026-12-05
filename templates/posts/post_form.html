@@ -1,0 +1,15 @@
+{%  extends 'base.html' %}
+{%  block title %}{% if object %}Edit post{% else %}New post{% endif %} | Lost &amp; Found {% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="h3 mb-4">{% if object %}Edit your post{% else %}Report a lost or found item{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% include 'partials/form_fields.html' %}
+        <button class="btn btn-primary" type="submit">{% if object %}Save changes{% else %}Publish{% endif %}</button>
+    <a class="btn btn-outline-secondary" href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'post-list' %}{% endif %}">Cancel</a>
+    </form>
+    </div>
+</div>
+{% endblock %}

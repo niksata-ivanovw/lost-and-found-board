@@ -4,7 +4,18 @@
 {% for field in form %}
     <div class="mb-3">
         <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
-        {{  field }}
+        {% if field.widget_type == 'checkboxselectmultiple' %}
+    <div class="d-flex flex-wrap gap-3">
+        {% for option in field %}
+            <div class="form-check">
+            {{ option.tag }}
+            <label class="form-check-label" for="{{ option.id_for_label }}">{{ option.choice_label }}</label>
+            </div>
+            {% endfor %}
+    </div>
+    {% else %}
+    {{ field }}
+    {% endif %}
         {% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
         {% for error in field.errors %}
             <div class="text-danger small">{{  error }}</div>

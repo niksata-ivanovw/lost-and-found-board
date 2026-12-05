@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load post_tags %}
+{% block title %}My posts | Lost &amp; Found{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My posts</h1>
+    <a class="btn btn-primary" href="{% url 'post-create' %}">New post</a>
+</div>
+{% if posts %}
+<div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr><th>Title</th><th>Type</th><th>Status</th><th>Posted</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for post in posts %}
+          <tr>
+          <td><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></td>
+          <td><span class="badge {{ post.kind|kind_badge }}">{{ post.get_kind_display }}</span></td>
+          <td><span class="badge {{ post.status|status_badge }}">{{ post.get_status_display }}</span></td>
+          <td>{{ post.created_at|days_ago }}</td>
+          <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="{% url 'post-edit' post.pk %}">Edit</a>
+              <a class="btn btn-sm btn-outline-danger" href="{% url 'post-delete' post.pk %}">Delete</a>
+          </td>
+        </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+</div>
+{% include 'partials/pagination.html' %}
+{% else %}
+<div class="alert alert-info">You have no posts left.</div>
+{% endif %}
+{% endblock %}

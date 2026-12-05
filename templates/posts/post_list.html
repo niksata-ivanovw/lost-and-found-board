@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Browse | Lost &amp; Found{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Browse lost and found items</h1>
+  <form method="get" class="row g-2 mb-4">
+      <div class="col-md-4">{{ form.q }}</div>
+      <div class="col-6 col-md-2">{{ form.kind }}</div>
+      <div class="col-6 col-md-2">{{ form.category }}</div>
+      <div class="col-6 col-md-2">{{ form.area }}</div>
+      <div class="col-6 col-md-2">{{ form.sort }}</div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Search</button>
+          <a class="btn btn-outline-secondary" href="{% url 'post-list' %}">Reset</a>
+      </div>
+  </form>
+
+{% if posts %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+    {% for post in posts %}
+    <div class="col">{% include 'partials/post_card.html' %}</div>
+    {% endfor %}
+</div>
+{% include 'partials/pagination.html' %}
+{% else %}
+<div class="alert alert-info">No posts match your search.</div>
+{% endif %}
+{% endblock %}

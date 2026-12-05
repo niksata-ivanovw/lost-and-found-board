@@ -16,7 +16,7 @@ class RegisterForm(BootstrapFormMixin, UserCreationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['email'].widget.attrs['placeholders'] = 'you@example.com'
+        self.fields['email'].widget.attrs['placeholder'] = 'you@example.com'
         self.fields['username'].widget.attrs['placeholder'] = 'Your display name'
         self.fields['password1'].widget.attrs['placeholder'] = 'Password'
         self.fields['password2'].widget.attrs['placeholder'] = 'Repeat the password'

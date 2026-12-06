@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load post_tags %}
+{% block title %}Reports | Lost &amp; Found{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Reports to review</h1>
+{% if reports %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Post</th><th>Reason</th><th>Details</th><th>Reported by</th><th>When</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for report in reports %}
+            <tr>
+                <td><a href="{{ report.post.get_absolute_url }}">{{ report.post.title }}</a></td>
+                <td>{{ report.get_reason_display }}</td>
+                <td>{{ report.comment|default:"-"|truncatechars:80 }}</td>
+                <td>{{ report.reporter.username }}</td>
+                <td>{{ report.created_at|days_ago }}</td>
+                <td class="text-end">
+                    <form method="post" action="{% url 'report-handle' report.pk %}" class="d-inline">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-danger" name="action" value="hide" type="submit">Hide post</button>
+                        <button class="btn btn-sm btn-outline-secondary" name="action" value="dismiss" type="submit">Dismiss</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include 'partials/pagination.html' %}
+{% else %}
+<div class="alert alert-success">No open reports.</div>
+{% endif %}
+{% endblock %}

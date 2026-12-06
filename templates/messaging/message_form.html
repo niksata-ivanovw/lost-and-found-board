@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Edit message | Lost &amp; Found{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <h1 class="h3 mb-4">Edit your message</h1>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include 'partials/form_fields.html' %}
+            <button class="btn btn-primary" type="submit">Save changes</button>
+            <a class="btn btn-outline-secondary" href="{{ object.conversation.get_absolute_url }}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

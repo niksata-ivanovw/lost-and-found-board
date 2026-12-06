@@ -9,6 +9,7 @@ from django.db.models import Q
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.contrib.auth.mixins import PermissionRequiredMixin
 
 from matches.forms import AlertForm, MatchStatusForm
 from matches.models import Match, Alert
@@ -95,3 +96,15 @@ class AlertDeleteView(LoginRequiredMixin, OwnerQuerysetMixin, SuccessMessageMixi
     template_name = 'matches/alert_confirm_delete.html'
     success_url = reverse_lazy('alert-list')
     success_message = 'Your alert was deleted.'
+
+class AllMatchesView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'matches.view_match'
+    raise_exception = True
+    template_name = 'matches/all_matches.html'
+    context_object_name = 'matches'
+    paginate_by = 20
+
+    def get_queryset(self):
+        return Match.objects.select_related(
+            'lost_post', 'found_post', 'lost_post__owner', 'found_post__owner'
+        )

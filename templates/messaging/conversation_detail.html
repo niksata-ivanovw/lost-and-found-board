@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Conversation | Lost &amp; Found{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h4 mb-1">Conversation with {{ other.username|default:"a deleted user" }}</h1>
+        {% if conversation.post %}
+        <p class="text-muted">About: <a href="{{ conversation.post.get_absolute_url }}">{{ conversation.post.title }}</a></p>
+        {% endif %}
+
+        <div class="border rounded p-3 mb-3" style="min-height: 200px;">
+            {% for message in chat_messages %}
+            <div class="d-flex {% if message.sender_id == user.pk %}justify-content-end{% endif %} mb-2">
+                <div class="p-2 rounded {% if message.sender_id == user.pk %}bg-primary text-white{% else %}bg-light border{% endif %}" style="max-width: 75%;">
+                    <div class="small opacity-75">
+                        {{ message.sender.username }} &middot; {{ message.created_at|date:"d M H:i" }}{% if message.edited_at %} (edited){% endif %}
+                    </div>
+                    <div>{{ message.text|linebreaksbr }}</div>
+                    {% if message.sender_id == user.pk %}
+                    <div class="small mt-1">
+                        <a class="link-light" href="{% url 'message-edit' message.pk %}">Edit</a> &middot;
+                        <a class="link-light" href="{% url 'message-delete' message.pk %}">Delete</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted mb-0">No messages yet. Say hello!</p>
+            {% endfor %}
+        </div>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include 'partials/form_fields.html' %}
+            <button class="btn btn-primary" type="submit">Send</button>
+            <a class="btn btn-outline-secondary" href="{% url 'inbox' %}">Back to inbox</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

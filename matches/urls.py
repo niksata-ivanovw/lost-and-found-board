@@ -9,4 +9,5 @@ urlpatterns = [
     path('alerts/new/', views.AlertCreateView.as_view(), name='alert-create'),
     path('alerts/<int:pk>/edit/', views.AlertUpdateView.as_view(), name='alert-edit'),
     path('alerts/<int:pk>/delete/', views.AlertDeleteView.as_view(), name='alert-delete'),
+    path('moderation/matches/', views.AllMatchesView.as_view(), name='all-matches'),
 ]

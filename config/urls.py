@@ -24,6 +24,7 @@ urlpatterns = [
     path('', include('accounts.urls')),
     path('', include('posts.urls')),
     path('', include('matches.urls')),
+    path('', include('messages.urls')),
 ]
 
 if settings.DEBUG:

@@ -2,7 +2,7 @@
     <div class="container">
         <a class="navbar-brand" href="{% url 'home' %}">Lost &amp; Found</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
@@ -13,21 +13,27 @@
                     <li class="nav-item"><a class="nav-link" href="{% url 'my-posts' %}">My posts</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'my-matches' %}">Matches</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'alert-list' %}">Alerts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'inbox' %}">Inbox</a></li>
+                    {% if user.is_moderator %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'moderation-queue' %}">Reports</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'all-matches' %}">All matches</a></li>
+                    {% endif %}
                 {% endif %}
             </ul>
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-            {% if user.is_authenticated %}
-                <li class="nav-item"><span class="navbar-text">{{ user.username }}</span></li>
-                <li class="nav-item">
-                    <form method="post" action="{% url 'logout' %}">
-                        {% csrf_token %}
-                        <button class="btn btn-link nav-link">Log out</button>
-                    </form>
-                </li>
-            {% else %}
-            <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Log in</a></li>
-            <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Register</a></li>
-            {% endif %}
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                {% if user.is_authenticated %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'profile-detail' user.pk %}">{{ user.username }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'profile-edit' %}">Edit profile</a></li>
+                    <li class="nav-item">
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button class="btn btn-link nav-link">Log out</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Log in</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Register</a></li>
+                {% endif %}
             </ul>
         </div>
     </div>

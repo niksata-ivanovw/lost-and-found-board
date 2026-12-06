@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile_user.username }} | Lost &amp; Found{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center gap-3 mb-4">
+    {% if profile_user.profile.avatar %}
+    <img src="{{ profile_user.profile.avatar.url }}" alt="{{ profile_user.username }}"
+         class="rounded-circle" style="width: 96px; height: 96px; object-fit: cover;">
+    {% else %}
+    <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center text-muted"
+         style="width: 96px; height: 96px;">No photo</div>
+    {% endif %}
+    <div>
+        <h1 class="h3 mb-1">{{ profile_user.username }}</h1>
+        {% if profile_user.profile.city %}<div class="text-muted">{{ profile_user.profile.city }}</div>{% endif %}
+        <div class="text-muted small">Member since {{ profile_user.date_joined|date:"F Y" }}</div>
+        {% if user == profile_user %}
+        <a class="btn btn-sm btn-outline-primary mt-2" href="{% url 'profile-edit' %}">Edit profile</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if profile_user.profile.bio %}
+<p>{{ profile_user.profile.bio|linebreaksbr }}</p>
+{% endif %}
+
+<h2 class="h5 mb-3">Open posts</h2>
+{% if open_posts %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+    {% for post in open_posts %}
+    <div class="col">{% include 'partials/post_card.html' %}</div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">No open posts.</div>
+{% endif %}
+{% endblock %}

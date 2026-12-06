@@ -40,6 +40,17 @@
             <a class="btn btn-outline-danger" href="{% url 'post-delete' post.pk %}">Delete</a>
         </div>
     {% endif %}
+        {% if user.is_authenticated and user != post.owner %}
+        <div class="d-flex gap-2 mt-2">
+            {% if post.is_open %}
+            <form method="post" action="{% url 'conversation-start' post.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-primary" type="submit">Contact the owner</button>
+            </form>
+            {% endif %}
+            <a class="btn btn-outline-secondary" href="{% url 'report-create' post.pk %}">Report this post</a>
+        </div>
+        {% endif %}
         <a class="btn btn-link px-0 mt-3" href="{% url 'post-list' %}">&larr; Back to all posts</a>
     </div>
 </div>

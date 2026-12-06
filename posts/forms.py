@@ -5,7 +5,7 @@ from config.form_mixins import BootstrapFormMixin
 from django import forms
 
 from locations.models import Area
-from posts.models import Post, Category
+from posts.models import Post, Category, Report
 
 
 class PostCreateForm(BootstrapFormMixin, forms.ModelForm):
@@ -114,3 +114,33 @@ class PostSearchForm(BootstrapFormMixin, forms.Form):
         if data.get('area'):
             queryset = queryset.filter(area=data['area'])
         return queryset.order_by(self.SORT_FIELDS.get(data.get('sort') or 'newest'))
+
+class ReportForm(BootstrapFormMixin, forms.ModelForm):
+    class Meta:
+        model = Report
+        fields = ['reason', 'comment']
+        labels = {
+            'reason': 'Why are you reporting this post?',
+            'comment': 'Details'
+        }
+        help_texts = {
+            'comment': 'Optional, but required if you choose "Other".'
+        }
+        error_messages = {
+            'reason': {
+                'required': 'Please choose a reason.'
+            }
+        }
+        widgets = {
+            'comment': forms.Textarea(attrs={'rows': 3, 'placeholder': 'What is wrong with this post?'})
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.apply_bootstrap()
+
+    def clean(self):
+        cleaned = super().clean()
+        if cleaned.get('reason') == Report.Reason.OTHER and not cleaned.get('comment', '').strip():
+            self.add_error('comment', 'Please explain what is wrong.')
+        return cleaned

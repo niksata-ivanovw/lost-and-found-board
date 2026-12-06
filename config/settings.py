@@ -15,6 +15,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from celery.schedules import crontab
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
@@ -152,3 +154,16 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Celery
+CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', 'redis://localhost:6379/0')
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_BEAT_SCHEDULE = {
+    'archive-old-posts': {
+        'task': 'matches.tasks.archive_old_posts',
+        'schedule': 30.0#crontab(hour=3, minute=0),
+    },
+}
+
+SITE_URL = os.environ.get('SITE_URL', 'http://127.0.0.1:8000')
+DEFAULT_FROM_EMAIL = 'Lost & Found <noreply@lostfound.local>'

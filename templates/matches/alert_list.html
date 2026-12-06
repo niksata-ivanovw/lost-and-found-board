@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}My alerts | Lost &amp; Found{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My alerts</h1>
+    <a class="btn btn-primary" href="{% url 'alert-create' %}">New alert</a>
+</div>
+{% if alerts %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Name</th><th>Category</th><th>Areas</th><th>Keywords</th><th>Active</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for alert in alerts %}
+        <tr>
+            <td>{{ alert.name }}</td>
+            <td>{{ alert.category.name }}</td>
+            <td>{% for area in alert.areas.all %}{{ area.name }}{% if not forloop.last %}, {% endif %}{% empty %}Any{% endfor %}</td>
+            <td>{{ alert.keywords|default:"-" }}</td>
+            <td>{{ alert.is_active|yesno:"Yes,No" }}</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'alert-edit' alert.pk %}">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'alert-delete' alert.pk %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">You have no alerts. Create one to get an email when a matching post appears.</div>
+{% endif %}
+{% endblock %}

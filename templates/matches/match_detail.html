@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}My matches | Lost &amp; Found{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Possible match: {{ match.score }}%</h1>
+    <span class="badge {% if match.status == 'confirmed' %}text-bg-success{% elif match.status == 'rejected' %}text-bg-secondary{% else %}text-bg-warning{% endif %}">{{ match.get_status_display }}</span>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <h2 class="h5">Lost item</h2>
+        {% include 'partials/post_card.html' with post=match.lost_post %}
+        <p class="text-muted small mt-2">Posted by: {{ match.lost_post.owner.username }}</p>
+    </div>
+    <div class="col-md-6">
+        <h2 class="h5">Found item</h2>
+        {% include 'partials/post_card.html' with post=match.found_post %}
+        <p class="text-muted small mt-2">Posted by: {{ match.found_post.owner.username }}</p>
+    </div>
+</div>
+
+{% if match.status == 'suggested' %}
+<form method="post" action="{% url 'match-decide' match.pk %}" class="d-flex gap-2">
+    {% csrf_token %}
+    <button class="btn btn-success" name="status" value="confirmed" type="submit">Yes, this is a match</button>
+    <button class="btn btn-outline-secondary" name="status" value="rejected" type="submit">Not a match</button>
+</form>
+{% endif %}
+<a class="btn btn-link px-0 mt-5" href="{% url 'my-matches' %}">&larr; Back to my matches</a>
+{% endblock %}

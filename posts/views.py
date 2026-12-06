@@ -1,7 +1,8 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Q
-from django.shortcuts import render
+from django.db import transaction
+from matches.tasks import find_matches, notify_alerts
 from django.urls import reverse_lazy
 from django.views.generic.detail import DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
@@ -58,7 +59,10 @@ class PostCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.owner = self.request.user
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        transaction.on_commit(lambda: find_matches.delay(self.object.pk))
+        transaction.on_commit(lambda: notify_alerts.delay(self.object.pk))
+        return response
 
 class PostUpdateView(LoginRequiredMixin, OwnerQuerysetMixin, SuccessMessageMixin, UpdateView):
     model = Post

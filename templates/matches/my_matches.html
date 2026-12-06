@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load post_tags %}
+{% block title %}My matches | Lost &amp; Found{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">My matches</h1>
+{% if matches %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Lost item</th><th>Found item</th><th>Score</th><th>Status</th><th>Found</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for match in matches %}
+        <tr>
+            <td>{{ match.lost_post.title }}</td>
+            <td>{{ match.found_post.title }}</td>
+            <td>{{ match.score }}%</td>
+            <td>
+                <span class="badge {% if match.status == 'confirmed' %}text-bg-success{% elif match.status == 'rejected' %}text-bg-secondary{% else %}text-bg-warning{% endif %}">{{ match.get_status_display }}</span>
+            </td>
+            <td>{{ match.created_at|days_ago }}</td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ match.get_absolute_url }}">Review</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include 'partials/pagination.html' %}
+{% else %}
+<div class="alert alert-info">No matches found. We will email you when one is found.</div>
+{% endif %}
+{% endblock %}

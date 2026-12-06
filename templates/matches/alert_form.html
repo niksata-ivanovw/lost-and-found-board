@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Edit alert{% else %}New alert{% endif %} | Lost &amp; Found{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <h1 class="h3 mb-4">{% if object %}Edit alert{% else %}Create an alert{% endif %}</h1>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include 'partials/form_fields.html' %}
+            <button class="btn btn-primary" type="submit">{% if object %}Save changes{% else %}Create alert{% endif %}</button>
+            <a class="btn btn-outline-secondary" href="{% url 'alert-list' %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

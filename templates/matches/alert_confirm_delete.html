@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Delete alert | Lost &amp; Found {% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h1 class="h3 mb-3">Delete this alert?</h1>
+        <div class="alert alert-warning">
+            You are about to delete <strong>{{ object.name }}</strong>. You will stop getting emails for it.
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Yes, delete</button>
+            <a class="btn btn-outline-secondary" href="{% url 'alert-list' %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

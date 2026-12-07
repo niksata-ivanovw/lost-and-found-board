@@ -197,7 +197,7 @@ REST_FRAMEWORK = {
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 
 if os.environ.get('CLOUDINARY_URL'):
-    INSTALLED_APPS.insert(INSTALLED_APPS.index('django.contrib.staticfiles'), 'cloudinary_storage')
+    INSTALLED_APPS.append('cloudinary_storage')
     INSTALLED_APPS.append('cloudinary')
     STORAGES['default'] = {'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage'}
 

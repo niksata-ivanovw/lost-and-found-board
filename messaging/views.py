@@ -68,7 +68,7 @@ class ConversationDetailView(LoginRequiredMixin, FormMixin, DetailView):
         return context
 
     def form_valid(self, form):
-        message = form.save(commit=False);
+        message = form.save(commit=False)
         message.conversation = self.object
         message.sender = self.request.user
         message.save()

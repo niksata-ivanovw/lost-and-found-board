@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}API | Lost &amp; Found{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">REST API</h1>
+<p>The API returns JSON. You can also open each address in the browser to try it.</p>
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Method</th><th>Address</th><th>Who</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>GET</td><td><a href="{% url 'api-post-list' %}">/api/posts/</a></td><td>Everyone</td>
+                <td>Open posts. Filters: <code>kind</code>, <code>category</code> (slug), <code>area</code> (id), <code>q</code>.</td></tr>
+            <tr><td>POST</td><td>/api/posts/</td><td>Logged-in users</td><td>Creates a post owned by you.</td></tr>
+            <tr><td>GET</td><td>/api/posts/&lt;id&gt;/</td><td>Everyone</td><td>One post.</td></tr>
+            <tr><td>PATCH, DELETE</td><td>/api/posts/&lt;id&gt;/</td><td>The owner</td><td>Changes or deletes the post.</td></tr>
+            <tr><td>GET</td><td><a href="{% url 'api-my-matches' %}">/api/my-matches/</a></td><td>Logged-in users</td><td>Matches for your posts.</td></tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

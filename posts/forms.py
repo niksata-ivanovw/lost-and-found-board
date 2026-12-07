@@ -93,7 +93,7 @@ class PostSearchForm(BootstrapFormMixin, forms.Form):
     sort = forms.ChoiceField(
         required=False,
         choices=SORT_CHOICES,
-        initial='Newest'
+        initial='newest'
     )
 
     def __init__(self, *args, **kwargs):

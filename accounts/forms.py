@@ -3,8 +3,6 @@ from django import forms
 from config.form_mixins import BootstrapFormMixin
 from accounts.models import AppUser, Profile
 
-from accounts.models import AppUser
-
 class RegisterForm(BootstrapFormMixin, UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = AppUser
@@ -69,7 +67,7 @@ class ProfileEditForm(BootstrapFormMixin, forms.ModelForm):
         help_texts = {
             'phone': 'Optional. Only you can see it.',
             'avatar': 'Optional. JPG or PNG.',
-            'bio': 'Optional. up to 500 characters.'
+            'bio': 'Optional. Up to 500 characters.'
         }
         widgets = {
             'phone': forms.TextInput(attrs={'placeholder': '+359 888 123 456'}),

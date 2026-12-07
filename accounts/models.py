@@ -23,7 +23,7 @@ class AppUser(AbstractUser):
 class Profile(models.Model):
     phone_validator = RegexValidator(
         regex=r'^\+?[0-9 ]{7,15}$',
-        message="Enter a valid phone number, for example+359 888 123 456"
+        message="Enter a valid phone number, for example +359 888 123 456"
     )
     user = models.OneToOneField(
         AppUser, on_delete=models.CASCADE, related_name='profile'

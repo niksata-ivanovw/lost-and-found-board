@@ -9,12 +9,12 @@ from posts.models import Post, TimeStampedModel
 # Create your models here.
 class ConversationQuerySet(models.QuerySet):
     def for_user(self, user):
-        return self.filter(particippants=user).prefetch_related('participants')
+        return self.filter(participants=user).prefetch_related('participants')
 
     def between(self, first, second):
         candidates = self.filter(participants=first).filter(participants=second)
         for conversation in candidates:
-            if conversation.participants.cound() == 2:
+            if conversation.participants.count() == 2:
                 return conversation
         return None
 

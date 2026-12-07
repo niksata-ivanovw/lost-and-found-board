@@ -2,7 +2,6 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Q
 from django.db import transaction
-from django.template.base import kwarg_re
 
 from matches.tasks import find_matches, notify_alerts
 from django.urls import reverse_lazy
@@ -13,7 +12,6 @@ from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.views import View
-from django.views.generic.edit import CreateView
 
 from posts.forms import PostSearchForm, PostCreateForm, PostEditForm, ReportForm
 from posts.mixins import OwnerQuerysetMixin
@@ -110,9 +108,9 @@ class ReportCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     def form_valid(self, form):
         if Report.objects.filter(post=self.reported_post, reporter=self.request.user).exists():
             form.add_error(None, 'You have already reported this post.')
-            return self.form_invalid(self.reported_post)
+            return self.form_invalid(form)
         form.instance.post = self.reported_post
-        form.instance.reported = self.request.user
+        form.instance.reporter = self.request.user
         return super().form_valid(form)
 
     def get_success_url(self):
@@ -134,7 +132,7 @@ class ModerationQueueView(LoginRequiredMixin, PermissionRequiredMixin, ListView)
         return Report.objects.filter(is_handled=False).select_related('post', 'reporter')
 
 class ReportHandleView(LoginRequiredMixin, PermissionRequiredMixin, View):
-    permission_required = 'post.change_report'
+    permission_required = 'posts.change_report'
     raise_exception = True
     http_method_names = ['post']
 
@@ -144,7 +142,7 @@ class ReportHandleView(LoginRequiredMixin, PermissionRequiredMixin, View):
         if action == 'hide':
             Post.objects.filter(pk=report.post_id).update(status=Post.Status.HIDDEN)
             Report.objects.filter(post_id=report.post_id).update(is_handled=True)
-            messages.success(request, 'The report was dismissed.')
+            messages.success(request, 'The post was hidden.')
         elif action == 'dismiss':
             report.is_handled = True
             report.save(update_fields=['is_handled', 'updated_at'])

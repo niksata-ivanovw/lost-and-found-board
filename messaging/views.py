@@ -67,6 +67,16 @@ class ConversationDetailView(LoginRequiredMixin, FormMixin, DetailView):
         context['other'] = self.object.other_participant(self.request.user)
         return context
 
+    def form_valid(self, form):
+        message = form.save(commit=False);
+        message.conversation = self.object
+        message.sender = self.request.user
+        message.save()
+
+        Conversation.objects.filter(pk=self.object.pk).update(last_message_at=message.created_at)
+
+        return super().form_valid(form)
+
 class StartConversationView(LoginRequiredMixin, View):
     http_method_names = ['post']
 

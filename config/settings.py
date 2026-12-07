@@ -161,7 +161,7 @@ CELERY_TIMEZONE = TIME_ZONE
 CELERY_BEAT_SCHEDULE = {
     'archive-old-posts': {
         'task': 'matches.tasks.archive_old_posts',
-        'schedule': 30.0#crontab(hour=3, minute=0),
+        'schedule': crontab(hour=3, minute=0),
     },
 }
 

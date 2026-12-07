@@ -1,9 +1,9 @@
 from django.contrib import admin
+from messaging.models import Conversation, Message
 
 # Register your models here.
-from django.contrib import admin
 
-from messaging.models import Conversation, Message
+
 
 @admin.register(Conversation)
 class ConversationAdmin(admin.ModelAdmin):

@@ -7,4 +7,5 @@ media/
 staticfiles/
 .coverage
 htmlcov/
-celerybeat-schedule
+celerybeat-schedule*
+.idea/

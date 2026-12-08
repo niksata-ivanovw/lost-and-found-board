@@ -65,7 +65,7 @@ You need Python 3.13 or newer, Docker, and Git.
    ```
 3. Start PostgreSQL and Redis in Docker:
    ```
-   docker run -d --name lostfound-db -e POSTGRES_USER=lostfound -e POSTGRES_PASSWORD=<choose a password> -e POSTGRES_DB=lostfound -p 5433:5432 -v lostfound-data:/var/lib/postgresql/data postgres:17
+   docker run -d --name lostfound-db -e POSTGRES_USER=lostfound -e POSTGRES_PASSWORD=lostfound -e POSTGRES_DB=lostfound -p 5433:5432 -v lostfound-data:/var/lib/postgresql/data postgres:17
    docker run -d --name lostfound-redis -p 6379:6379 redis:7-alpine
    ```
    Redis is only needed to see background matching. The site itself runs without it.
@@ -73,7 +73,7 @@ You need Python 3.13 or newer, Docker, and Git.
    ```
    cp .env.example .env
    ```
-   Set `SECRET_KEY` (any long random string) and `DB_PASSWORD` (the password from step 3). See the table below.
+   The default values already match the Docker commands in step 3, so the copied `.env` works as it is. You can change `SECRET_KEY` to any long random string if you like, but it is not required for running locally. See the table below.
 5. Prepare the database:
    ```
    python manage.py migrate
